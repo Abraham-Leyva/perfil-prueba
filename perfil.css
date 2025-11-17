@@ -1,0 +1,155 @@
+/* ========================================
+   RESETEO BÁSICO - Elimina márgenes y paddings por defecto
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Hace que padding y border no aumenten el tamaño real */
+}
+
+/* ========================================
+   HTML Y BODY - Ocupan el 100% de la pantalla
+   ======================================== */
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;                    /* Evita barras de scroll */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna */
+}
+
+/* ========================================
+   FONDO DEGRADADO HORIZONTAL: negro → verde oscuro
+   (de izquierda a derecha con transición suave)
+   ======================================== */
+body {
+    background: linear-gradient(to right, 
+        #000000 0%,      /* Negro puro a la izquierda */
+        #001a00 40%,     /* Verde muy oscuro en el centro-izquierda */
+        #002200 60%,     /* Transición suave en el centro */
+        #003300 100%     /* Verde oscuro característico a la derecha */
+    );
+    display: flex;
+    justify-content: center;   /* Centra horizontalmente todo */
+    align-items: center;        /* Centra verticalmente todo */
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL - Todo el contenido del perfil
+   ======================================== */
+.full-screen-profile {
+    width: 100vw;               /* 100% del ancho de la pantalla */
+    height: 100vh;              /* 100% del alto de la pantalla */
+    display: flex;
+    flex-direction: column;    /* Elementos uno debajo del otro */
+    justify-content: center;    /* Centrado vertical */
+    align-items: center;        /* Centrado horizontal */
+    padding: 40px;              /* Espacio en los bordes en pantallas grandes */
+    gap: 45px;                  /* Espacio uniforme entre cada elemento (avatar, campos, botón) */
+}
+
+/* ========================================
+   AVATAR DEL USUARIO - Círculo verde grande y brillante
+   ======================================== */
+.avatar {
+    width: 240px;
+    height: 240px;
+    background: linear-gradient(135deg, #39ff39, #00ff00); /* Degradado verde neón */
+    border-radius: 50%;         /* Lo hace perfectamente circular */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 120px;           /* Tamaño del ícono de usuario */
+    color: #003300;             /* Color del ícono (verde oscuro) */
+    box-shadow: 0 0 80px rgba(0, 255, 0, 0.8); /* Brillo verde alrededor */
+    flex-shrink: 0;             /* Evita que se achique en pantallas pequeñas */
+}
+
+/* ========================================
+   CONTENEDORES DE CADA CAMPO (Usuario y Contraseña)
+   ======================================== */
+.form-group {
+    width: 100%;
+    max-width: 520px;           /* Ancho máximo de los campos */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 21px;
+    font-weight: 600;
+    text-align: center;         /* Etiquetas centradas */
+    color: white;
+}
+
+/* Contenedor relativo para posicionar el ícono dentro del input */
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   CAMPOS DE TEXTO (inputs)
+   ======================================== */
+.input-field {
+    width: 100%;
+    padding: 19px 65px 19px 28px;   /* Espacio interno (más a la derecha para el ícono) */
+    background: rgba(0, 0, 0, 0.45); /* Fondo negro semi-transparente */
+    border: 2px solid #00ff00;      /* Borde verde neón */
+    border-radius: 50px;            /* Bordes súper redondeados */
+    color: white;
+    font-size: 18px;
+    outline: none;                  /* Quita el contorno azul por defecto */
+    transition: all 0.3s ease;     /* Animaciones suaves */
+}
+
+.input-field::placeholder {
+    color: #777;                    /* Color del texto de ejemplo */
+}
+
+.input-field:focus {
+    border-color: #39ff39;          /* Borde más claro al hacer click */
+    box-shadow: 0 0 35px rgba(57, 255, 57, 0.7); /* Brillo verde al enfocar */
+    background: rgba(0, 0, 0, 0.65);
+}
+
+/* Íconos dentro de los inputs (usuario y ojo) */
+.icon-right {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);    /* Centrado vertical perfecto */
+    color: #00ff00;
+    font-size: 26px;
+    pointer-events: none;           /* El ícono no bloquea el click en el input */
+}
+
+/* ========================================
+   BOTÓN GUARDAR CAMBIOS
+   ======================================== */
+.save-button {
+    width: 100%;
+    max-width: 520px;
+    padding: 22px;
+    background: linear-gradient(135deg, #00ff00, #39ff39); /* Verde neón degradado */
+    color: black;
+    font-size: 21px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;          /* Separación entre letras */
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 12px 45px rgba(0, 255, 0, 0.6); /* Sombra verde */
+}
+
+.save-button:hover {
+    transform: translateY(-7px);    /* Se eleva al pasar el mouse */
+    box-shadow: 0 20px 60px rgba(0, 255, 0, 0.8); /* Sombra más fuerte */
+}
+
+.save-button:active {
+    transform: translateY(-3px);    /* Efecto de "presionado" */
+}

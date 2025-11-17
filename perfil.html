@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres (permite ñ, tildes, etc.) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que sea responsive en celulares -->
+    <title>Perfil</title>
+
+    <!-- Conectamos el archivo CSS externo -->
+    <link rel="stylesheet" href="perfil.css">
+
+    <!-- Iconos de Font Awesome (para el usuario y el ojo de contraseña) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Contenedor principal que ocupa toda la pantalla -->
+    <div class="full-screen-profile">
+
+        <!-- Avatar grande del usuario (círculo verde con ícono) -->
+        <div class="avatar">
+            <i class="fas fa-user"></i> <!-- Ícono de usuario de Font Awesome -->
+        </div>
+
+        <!-- Campo de Usuario -->
+        <div class="form-group">
+            <label>Usuario</label> <!-- Etiqueta del campo -->
+            <div class="input-wrapper"> <!-- Contenedor relativo para posicionar el ícono dentro del input -->
+                <input type="text" 
+                       placeholder="Cambia tu usuario acá" 
+                       class="input-field"> <!-- Campo de texto -->
+                <i class="fas fa-user icon-right"></i> <!-- Ícono dentro del input (lado derecho) -->
+            </div>
+        </div>
+
+        <!-- Campo de Contraseña -->
+        <div class="form-group">
+            <label>Contraseña</label>
+            <div class="input-wrapper">
+                <input type="password" 
+                       placeholder="Cambia tu contraseña acá" 
+                       class="input-field"> <!-- Campo tipo password (oculta los caracteres) -->
+                <i class="fas fa-eye-slash icon-right"></i> <!-- Ícono de ojo tachado (para mostrar/ocultar contraseña después) -->
+            </div>
+        </div>
+
+        <!-- Botón para guardar -->
+        <button class="save-button">
+            GUARDAR CAMBIOS
+        </button>
+
+    </div>
+</body>
+</html>
